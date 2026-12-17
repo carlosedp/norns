@@ -1,6 +1,6 @@
 local m = {
   pos = 1,
-  list = {"SELECT", "SYSTEM", "SLEEP"}
+  list = {"SELECT", "MODS", "SYSTEM", "SLEEP"}
 }
 
 m.init = function()
@@ -20,6 +20,8 @@ m.key = function(n,z)
     _menu.redraw()
   elseif n == 3 and z == 1 then
     if _menu.alt == false then
+      -- MODS is reachable from here and from SYSTEM: K2 there returns to where it came from
+      if m.list[m.pos] == "MODS" then _menu.m["MODS"].back = "HOME" end
       _menu.set_page(m.list[m.pos])
     else
       norns.script.clear()
@@ -86,8 +88,9 @@ end
 m.redraw = function()
   screen.clear()
   _menu.draw_panel()
-  for i=1,3 do
-    screen.move(0,25+10*i)
+  -- four rows, 9 px apart: the first where stock norns has it, the last clear of the bottom edge
+  for i=1,#m.list do
+    screen.move(0,26+9*i)
     if(i==m.pos) then
       screen.level(15)
     else

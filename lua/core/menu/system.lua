@@ -8,6 +8,7 @@ m.key = function(n,z)
   if n==2 and z==1 then
     _menu.set_page("HOME")
   elseif n==3 and z==1 then
+    if m.pages[m.pos] == "MODS" then _menu.m["MODS"].back = "SYSTEM" end
     _menu.set_page(m.pages[m.pos])
   end
 end

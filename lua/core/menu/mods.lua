@@ -18,7 +18,7 @@ end
 m.key = function(n,z)
   -- back
   if n==2 and z==1 then
-    _menu.set_page("SYSTEM")
+    _menu.set_page(m.back or "SYSTEM")
   elseif n==3 and z==1 and m.len > 0 then -- if there are mods
     if _menu.m[m.selected] then -- does the mod have a menu page
       _menu.set_page(m.selected)
